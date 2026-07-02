@@ -23,9 +23,22 @@ class GeoService:
         :param query: 城市名关键词（支持中文）
         :return: 匹配的城市列表
         """
-        # TODO: Codex — 调用和风天气城市查询 API
-        # 接口: GET {geo_url}/city/lookup?key={api_key}&location={query}
-        pass
+        if not self.api_key:
+            return []
+        async with httpx.AsyncClient() as client:
+            try:
+                resp = await client.get(
+                    f"{self.geo_url}/city/lookup",
+                    params={"key": self.api_key, "location": query},
+                    timeout=10
+                )
+                resp.raise_for_status()
+                data = resp.json()
+                if data.get("code") == "200" and "location" in data:
+                    return [self._parse_location(loc) for loc in data["location"] if loc]
+                return []
+            except Exception:
+                return []
 
     async def get_city_by_id(self, city_id: str) -> Optional[LocationInfo]:
         """
@@ -33,9 +46,22 @@ class GeoService:
         :param city_id: 和风天气城市ID
         :return: LocationInfo 对象
         """
-        # TODO: Codex — 通过城市ID查询城市信息
-        # 接口: GET {geo_url}/city/lookup?key={api_key}&location={city_id}
-        pass
+        if not self.api_key:
+            return None
+        async with httpx.AsyncClient() as client:
+            try:
+                resp = await client.get(
+                    f"{self.geo_url}/city/lookup",
+                    params={"key": self.api_key, "location": city_id},
+                    timeout=10
+                )
+                resp.raise_for_status()
+                data = resp.json()
+                if data.get("code") == "200" and "location" in data and data["location"]:
+                    return self._parse_location(data["location"][0])
+                return None
+            except Exception:
+                return None
 
     def _parse_location(self, data: dict) -> Optional[LocationInfo]:
         """
@@ -43,8 +69,16 @@ class GeoService:
         :param data: API 返回的 location 对象
         :return: LocationInfo 对象
         """
-        # TODO: Codex — 字段映射
-        pass
+        if not data:
+            return None
+        return LocationInfo(
+            city_id=data.get("id", ""),
+            name=data.get("name", ""),
+            adm1=data.get("adm1", ""),
+            adm2=data.get("adm2", ""),
+            lat=data.get("lat", ""),
+            lon=data.get("lon", ""),
+        )
 
     async def search_city_suggestions(self, query: str) -> List[dict]:
         """
@@ -52,5 +86,8 @@ class GeoService:
         :param query: 用户输入的部分城市名
         :return: 简洁的城市建议列表 [{name, adm1, city_id}]
         """
-        # TODO: Codex — 调用 search_city 并精简返回结果
-        pass
+        cities = await self.search_city(query)
+        return [
+            {"name": c.name, "adm1": c.adm1, "city_id": c.city_id}
+            for c in cities
+        ]
