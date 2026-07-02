@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>天气预报</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="app">
+        <!-- 头部: 标题 + 搜索 -->
+        <header class="header">
+            <h1 class="title">🌤 天气预报</h1>
+            <!-- TODO: Codex — 城市搜索框，支持输入提示（datalist） -->
+            <!-- TODO: Codex — 搜索按钮 -->
+            <!-- TODO: Codex — 当前定位按钮（可选） -->
+        </header>
+
+        <!-- 主内容 -->
+        <main class="main-content" id="mainContent">
+            <!-- 状态1: 初始状态 — 显示欢迎语 -->
+            <!-- TODO: Codex — 初始状态提示 "输入城市名查询天气" -->
+
+            <!-- 状态2: 加载中 — 显示加载动画 -->
+            <!-- TODO: Codex — Loading spinner -->
+
+            <!-- 状态3: 错误 — 显示错误信息 -->
+            <!-- TODO: Codex — 错误提示区域（网络错误/城市找不到） -->
+
+            <!-- 状态4: 天气数据 — 显示天气卡片 -->
+            <section class="current-weather" id="currentWeather">
+                <!-- TODO: Codex — 实时天气显示区域
+                     城市名称、温度、天气图标、天气描述
+                     体感温度、湿度、风力、能见度等详细信息
+                -->
+            </section>
+
+            <!-- 7日预报 -->
+            <section class="forecast" id="forecast">
+                <h2 class="section-title">未来 7 天预报</h2>
+                <!-- TODO: Codex — 7 天预报卡片列表
+                     每天显示: 日期、天气图标、最高/低温
+                -->
+                <div class="forecast-list" id="forecastList"></div>
+            </section>
+
+            <!-- 逐小时预报 -->
+            <section class="hourly" id="hourly">
+                <h2 class="section-title">逐小时预报</h2>
+                <!-- TODO: Codex — 未来24小时滚动列表
+                     每个小时显示: 时间、温度、天气图标、降水概率
+                -->
+                <div class="hourly-list" id="hourlyList"></div>
+            </section>
+        </main>
+
+        <!-- 底部信息 -->
+        <footer class="footer">
+            <p>数据来源: 和风天气 | Powered by FastAPI</p>
+        </footer>
+    </div>
+
+    <script src="/js/app.js"></script>
+</body>
+</html>
